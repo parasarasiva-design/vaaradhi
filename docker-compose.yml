@@ -6,13 +6,30 @@ services:
     env_file:
       - ./backend/.env.example
     environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEMO_MODE=true
       - ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+      - FEEDBACK_DB_PATH=/app/sqlite_data/vaaradhi_feedback.db
+    volumes:
+      - vaaradhi_sqlite_data:/app/sqlite_data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   frontend:
     build: ./frontend
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_BASE_URL=http://127.0.0.1:8000
+      # React executes in the host browser, so it calls localhost:8000 exposed by the backend container
+      - VITE_API_BASE_URL=http://localhost:8000
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+
+volumes:
+  vaaradhi_sqlite_data:

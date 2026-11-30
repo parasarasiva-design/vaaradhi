@@ -80,6 +80,7 @@ flowchart LR
 
 ```text
 vaaradhi/
+├── .dockerignore
 ├── .gitignore
 ├── README.md
 ├── docker-compose.yml
@@ -88,6 +89,7 @@ vaaradhi/
 │       ├── vaaradhi-desktop-guidance.png
 │       └── vaaradhi-mobile-dark.png
 ├── backend/
+│   ├── .dockerignore
 │   ├── Dockerfile
 │   ├── .env.example
 │   ├── requirements.txt
@@ -102,6 +104,7 @@ vaaradhi/
 │   └── tests/
 │       └── test_guidance.py
 └── frontend/
+    ├── .dockerignore
     ├── Dockerfile
     ├── .env.example
     ├── index.html
@@ -203,14 +206,26 @@ Open `http://localhost:5173/` in your browser (Swagger API docs: `http://127.0.0
 
 ## Docker Instructions
 
-From the project root (`vaaradhi/`):
+Run both services in containers with persistent SQLite storage from the project root (`vaaradhi/`):
 
 ```powershell
 docker compose up --build
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://127.0.0.1:8000` (`http://127.0.0.1:8000/docs`)
+- **Frontend:** `http://localhost:5173`
+- **Backend API:** `http://localhost:8000`
+- **Swagger API Docs:** `http://localhost:8000/docs`
+
+**How Docker is configured:**
+- Runs in zero-key **Demo Mode** (`DEMO_MODE=true`) out of the box with no secrets required.
+- Sets `VITE_API_BASE_URL=http://localhost:8000` so the React app running in your browser communicates with the exposed FastAPI container, and sets `ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173` on the backend.
+- Persists SQLite citizen feedback across container restarts and rebuilds using the named Docker volume `vaaradhi_sqlite_data` mounted at `/app/sqlite_data` (`FEEDBACK_DB_PATH=/app/sqlite_data/vaaradhi_feedback.db`).
+
+To stop the containers while keeping your saved SQLite volume:
+
+```powershell
+docker compose down
+```
 
 ---
 
@@ -251,8 +266,7 @@ npm.cmd --prefix frontend run build
 ### Current Limitations
 - **Speech & TTS Device Dependency:** Browser `SpeechRecognition` (`en-IN`, `te-IN`, `hi-IN`) works primarily in Chromium-based browsers, and `speechSynthesis` requires an installed Telugu (`te-IN`) or Hindi (`hi-IN`) voice on the user's device/browser (such as Microsoft Edge's online Natural voices or Windows Speech voice packs). Without a matching voice installed, Vaaradhi displays a fallback notice instead of using an English voice.
 - **Curated Service Depth:** Detailed conditional checklists currently cover the 4 core Andhra Pradesh MeeSeva services; **Banks**, **Post Office**, and **Other Civic Services** provide general counter preparation guidance marked for local confirmation.
-- **Ephemeral SQLite on Free Hosting:** On Render's free tier, the local SQLite feedback database persists while the container is running and resets on redeploy/spin-down unless attached to persistent storage.
-- **Docker Local Execution:** Dockerfiles and `docker-compose.yml` are included, though container execution was not run on this local Windows machine (Docker CLI not installed).
+- **Ephemeral SQLite on Free Hosting:** On Render's free tier, the local SQLite feedback database persists while the container is running and resets on redeploy/spin-down unless attached to persistent storage (local Docker Compose preserves it via the `vaaradhi_sqlite_data` volume).
 
 ### Proposed Future Improvements (Not Yet Implemented)
 - Server-side Indic neural Text-to-Speech so natural Telugu and Hindi voice output works consistently across all devices and browsers.
