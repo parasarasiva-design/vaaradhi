@@ -11,8 +11,8 @@ VAARADHI ("bridge") is a voice-first, multilingual civic service guidance assist
 ## Links & Deployment
 
 - **Public GitHub Repository:** https://github.com/parasarasiva-design/vaaradhi
-- **Live Frontend (Vercel):** Deployed on Vercel *(add your live `https://<your-app>.vercel.app` URL here)*
-- **Live Backend API Docs (Render):** Deployed on Render *(Swagger UI available at `https://<your-render-service>.onrender.com/docs`)*
+- **Live Frontend (Vercel):** Deployed on Vercel *(add your live `https://vercel.com/vaaradhi/vaaradhi` URL here)*
+- **Live Backend API Docs (Render):** Deployed on Render *(Swagger UI available at `[https://<your-render-service>.onrender.com/docs](https://vaaradhi-el29.onrender.com/docs)`)*
 
 ---
 
