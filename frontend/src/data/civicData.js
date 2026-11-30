@@ -17,16 +17,23 @@ export const UI_COPY = {
       'Get clear checklists for certificates, documents, fees, and counter procedures before you wait in line.',
     selectInstitutionTitle: 'Select Service Institution',
     selectInstitutionHint: 'Choose where you are visiting today',
-    branchLabel: 'Branch / Location',
-    branchPlaceholder: 'Select or enter service centre / branch location',
+    branchLabel: 'Branch / Location (Demo)',
+    otherLocationOption: 'Other / Custom Location',
+    customBranchPlaceholder: 'Enter your service centre or branch location',
     activeDeskLabel: 'Selected Service Desk',
     howCanIHelp: 'How can I help you today?',
     speakNow: 'Speak Now',
     listeningNow: 'Listening… Tap to Stop',
     voiceSubhint: 'Tap the microphone and ask in Telugu, Hindi, or English',
     voiceListeningHint: 'Speak clearly about the certificate or service you need.',
-    voiceFallbackNotice:
-      'Voice preview mode: live microphone recognition is unavailable in this browser. Type your question below or pick a service.',
+    voiceUnsupportedNotice:
+      'Speech recognition is not supported in this browser. Please type your question below or pick a service.',
+    voicePermissionDeniedNotice:
+      'Microphone permission was denied. Allow mic access in browser settings or type your question below.',
+    voiceNoSpeechNotice:
+      'No speech was detected. Please tap "Speak Now" and try again, or type your question below.',
+    voiceErrorNotice:
+      'Could not capture voice audio cleanly. You can retry or type your question below.',
     orTypeBelow: 'Or type your question instead',
     textInputLabel: 'Ask by typing',
     textInputPlaceholder:
@@ -36,12 +43,54 @@ export const UI_COPY = {
     servicesHeading: 'Available Services at',
     servicesSubheading: 'Tap any service to check required documents and procedures',
     docsTag: 'Documents & Steps',
-    queryPreviewTitle: 'Citizen Request Prepared',
-    queryPreviewNote:
-      'AI guidance will connect in the next phase. Your question is ready for:',
-    institutionWord: 'Institution',
-    languageWord: 'Language',
-    questionWord: 'Your Question',
+    loadingGuidance: 'Checking verified service requirements...',
+    errorTitle: 'Could not reach the guidance desk',
+    errorDefault:
+      'Unable to connect to the Vaaradhi backend server. Make sure FastAPI is running on port 8000.',
+    retryButton: 'Retry',
+    demoModeBadge: 'Demo Mode · Verified Civic Data',
+    aiModeBadge: 'AI Assisted · Grounded',
+    listenButton: 'Listen',
+    stopSpeakingButton: 'Stop Audio',
+    repeatButton: 'Repeat',
+    loadingVoicesButton: 'Checking voices...',
+    ttsUnsupported: 'Voice playback is not supported in this browser.',
+    ttsMissingLanguageVoice:
+      'No {lang} voice was found in this browser or OS. To hear {lang}, install the {lang} speech voice in Windows Settings (Time & language → Speech → Add voices) or open Vaaradhi in Microsoft Edge with online Natural voices enabled.',
+    ttsPlaybackError:
+      'Speech playback failed in this browser. Please check your device audio or read the checklist below.',
+    yourQuestionLabel: 'Your Question',
+    followUpTitle: 'Tailor Your Checklist (Follow-up Questions)',
+    updateChecklistButton: 'Update Checklist',
+    infoNeededTitle: 'Information You Should Keep Ready',
+    documentsTitle: 'Required Document Checklist',
+    stepsTitle: 'Steps to Apply',
+    feesTimelineTitle: 'Fees & Processing Time',
+    requiresConfirmationTitle: 'Confirm Locally Before Visiting',
+    officialSourceLabel: 'Official Portal',
+    lastVerifiedLabel: 'Last Verified',
+    whatsappTitle: 'WhatsApp Document Checklist',
+    whatsappHint:
+      'Review or edit the checklist message below before opening WhatsApp. Nothing is sent automatically.',
+    openWhatsAppButton: 'Open in WhatsApp',
+    copyMessageButton: 'Copy Checklist',
+    copiedLabel: 'Copied!',
+    feedbackTitle: 'Share Feedback',
+    feedbackSubtitle: 'Help us improve guidance clarity without sharing personal details.',
+    feedbackHelpfulLabel: 'Was the information helpful?',
+    feedbackAccurateLabel: 'Was the document checklist accurate?',
+    feedbackRatingLabel: 'Experience rating',
+    feedbackSuggestionsLabel: 'Optional suggestions',
+    feedbackSuggestionsPlaceholder: 'Share any suggestions (do not enter phone, Aadhaar, or personal info)',
+    feedbackYes: 'Yes',
+    feedbackPartially: 'Partially',
+    feedbackNo: 'No',
+    feedbackUnsure: 'Not sure yet',
+    feedbackSubmitButton: 'Submit Feedback',
+    feedbackPrivacyNote: 'Anonymous feedback only · Verified rules never auto-change',
+    feedbackSuccessTitle: 'Feedback Recorded',
+    feedbackSuccessDefault: 'Thank you! Your feedback has been saved.',
+    feedbackErrorDefault: 'Could not submit feedback right now. Please try again.',
     disclaimer:
       'VAARADHI is an independent citizen service guidance assistant and is not affiliated with any government agency, MeeSeva, bank, or postal authority.',
     accessibilityNote: 'Voice-first & keyboard accessible',
@@ -58,31 +107,79 @@ export const UI_COPY = {
       'క్యూలో నిలబడే ముందు సర్టిఫికెట్లు, పత్రాలు, ఫీజులు మరియు కౌంటర్ విధానాలను స్పష్టంగా తెలుసుకోండి.',
     selectInstitutionTitle: 'సేవా సంస్థను ఎంచుకోండి',
     selectInstitutionHint: 'మీరు ఈరోజు సందర్శించే కేంద్రాన్ని ఎంచుకోండి',
-    branchLabel: 'శాఖ / ప్రాంతం',
-    branchPlaceholder: 'సేవా కేంద్రం లేదా శాఖ ప్రాంతాన్ని ఎంచుకోండి / నమోదు చేయండి',
+    branchLabel: 'శాఖ / ప్రాంతం (డెమో)',
+    otherLocationOption: 'ఇతర / కస్టమ్ ప్రాంతం',
+    customBranchPlaceholder: 'మీ సేవా కేంద్రం లేదా శాఖ ప్రాంతాన్ని నమోదు చేయండి',
     activeDeskLabel: 'ఎంచుకున్న సేవా కేంద్రం',
     howCanIHelp: 'నేను మీకు ఈరోజు ఎలా సహాయం చేయగలను?',
     speakNow: 'Speak Now',
     listeningNow: 'వింటోంది… ఆపడానికి నొక్కండి',
     voiceSubhint: 'మైక్రోఫోన్ నొక్కి తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో అడగండి',
     voiceListeningHint: 'మీకు కావాల్సిన సర్టిఫికెట్ లేదా సేవ గురించి స్పష్టంగా చెప్పండి.',
-    voiceFallbackNotice:
-      'వాయిస్ ప్రివ్యూ మోడ్: ఈ బ్రౌజర్‌లో మైక్రోఫోన్ గుర్తింపు అందుబాటులో లేదు. కింద టైప్ చేయండి లేదా సేవను ఎంచుకోండి.',
+    voiceUnsupportedNotice:
+      'ఈ బ్రౌజర్‌లో వాయిస్ గుర్తింపు అందుబాటులో లేదు. దయచేసి కింద టైప్ చేయండి లేదా సేవను ఎంచుకోండి.',
+    voicePermissionDeniedNotice:
+      'మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. బ్రౌజర్ సెట్టింగ్స్‌లో అనుమతి ఇవ్వండి లేదా కింద టైప్ చేయండి.',
+    voiceNoSpeechNotice:
+      'మాట వినిపించలేదు. మళ్ళీ "Speak Now" నొక్కి మాట్లాడండి లేదా కింద టైప్ చేయండి.',
+    voiceErrorNotice:
+      'వాయిస్ ఆడియో స్పష్టంగా అందలేదు. మళ్ళీ ప్రయత్నించండి లేదా కింద టైప్ చేయండి.',
     orTypeBelow: 'లేదా మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి',
     textInputLabel: 'టైప్ చేసి అడగండి',
-    textInputPlaceholder:
-      'ఉదా: ఆదాయ ధృవీకరణ పత్రానికి ఏ పత్రాలు అవసరం?',
+    textInputPlaceholder: 'ఉదా: ఆదాయ ధృవీకరణ పత్రానికి ఏ పత్రాలు అవసరం?',
     askButton: 'అడగండి',
     clearButton: 'తొలగించు',
     servicesHeading: 'అందుబాటులో ఉన్న సేవలు —',
     servicesSubheading: 'కావాల్సిన పత్రాలు మరియు దశలను చూడటానికి సేవపై నొక్కండి',
     docsTag: 'పత్రాలు & విధానం',
-    queryPreviewTitle: 'మీ అభ్యర్థన సిద్ధమైంది',
-    queryPreviewNote:
-      'తదుపరి దశలో AI వాయిస్ సహాయం అనుసంధానం అవుతుంది. మీరు ఎంచుకున్న వివరాలు:',
-    institutionWord: 'సంస్థ',
-    languageWord: 'భాష',
-    questionWord: 'మీ ప్రశ్న',
+    loadingGuidance: 'నిర్ధారిత సేవా వివరాలు తెస్తున్నాము...',
+    errorTitle: 'సహాయ సర్వర్‌తో కనెక్ట్ కాలేదు',
+    errorDefault:
+      'Vaaradhi బ్యాకెండ్ సర్వర్‌తో కనెక్ట్ కాలేదు. FastAPI పోర్ట్ 8000 పై నడుస్తుందో లేదో చూడండి.',
+    retryButton: 'మళ్ళీ ప్రయత్నించండి',
+    demoModeBadge: 'డెమో మోడ్ · నిర్ధారిత పౌర సమాచారం',
+    aiModeBadge: 'AI సహాయంతో · నిర్ధారిత సమాచారం',
+    listenButton: 'వినండి',
+    stopSpeakingButton: 'ఆపండి',
+    repeatButton: 'మళ్ళీ వినండి',
+    loadingVoicesButton: 'వాయిస్ తనిఖీ చేస్తోంది...',
+    ttsUnsupported: 'ఈ బ్రౌజర్‌లో వాయిస్ ప్లేబ్యాక్ అందుబాటులో లేదు.',
+    ttsMissingLanguageVoice:
+      'ఈ బ్రౌజర్ లేదా Windows పరికరంలో తెలుగు వాయిస్ (te-IN) అందుబాటులో లేదు. తప్పు ఉచ్చారణను నివారించడానికి వాయిస్ ఆపబడింది. తెలుగు వాయిస్ వినడానికి Windows Settings (Time & language → Speech → Add voices → Telugu) ఇన్‌స్టాల్ చేయండి లేదా Microsoft Edge వాడండి.',
+    ttsPlaybackError:
+      'ఈ బ్రౌజర్‌లో వాయిస్ ప్లేబ్యాక్ విఫలమైంది. దయచేసి పరికర ఆడియో తనిఖీ చేయండి లేదా కింది చెక్‌లిస్ట్ చదవండి.',
+    yourQuestionLabel: 'మీ ప్రశ్న',
+    followUpTitle: 'ఖచ్చితమైన జాబితా కోసం వివరాలు ఎంచుకోండి',
+    updateChecklistButton: 'జాబితా అప్‌డేట్ చేయండి',
+    infoNeededTitle: 'మీ వద్ద సిద్ధంగా ఉంచుకోవాల్సిన వివరాలు',
+    documentsTitle: 'అవసరమైన పత్రాల చెక్‌లిస్ట్',
+    stepsTitle: 'దరఖాస్తు విధానం',
+    feesTimelineTitle: 'రుసుము & జారీ సమయం',
+    requiresConfirmationTitle: 'వెళ్ళే ముందు స్థానికంగా నిర్ధారించుకోండి',
+    officialSourceLabel: 'అధికారిక పోర్టల్',
+    lastVerifiedLabel: 'చివరిగా నిర్ధారించిన తేదీ',
+    whatsappTitle: 'WhatsApp పత్రాల చెక్‌లిస్ట్',
+    whatsappHint:
+      'WhatsApp తెరిచే ముందు కింది సందేశాన్ని పరిశీలించండి లేదా మార్చండి. ఏదీ స్వయంచాలకంగా పంపబడదు.',
+    openWhatsAppButton: 'WhatsApp లో తెరవండి',
+    copyMessageButton: 'కాపీ చేయండి',
+    copiedLabel: 'కాపీ అయింది!',
+    feedbackTitle: 'అభిప్రాయం తెలియజేయండి (Share Feedback)',
+    feedbackSubtitle: 'వ్యక్తిగత వివరాలు లేకుండా సమాచార స్పష్టతను మెరుగుపరచడంలో సహాయపడండి.',
+    feedbackHelpfulLabel: 'ఈ సమాచారం ఉపయోగకరంగా ఉందా?',
+    feedbackAccurateLabel: 'పత్రాల చెక్‌లిస్ట్ ఖచ్చితంగా ఉందా?',
+    feedbackRatingLabel: 'మీ అనుభవ రేటింగ్ (1–5)',
+    feedbackSuggestionsLabel: 'సూచనలు (ఐచ్ఛికం)',
+    feedbackSuggestionsPlaceholder: 'మీ సూచనలు రాయండి (ఫోన్ నంబర్, ఆధార్ వంటి వ్యక్తిగత వివరాలు రాయకండి)',
+    feedbackYes: 'అవును',
+    feedbackPartially: 'కొంతవరకు',
+    feedbackNo: 'లేదు',
+    feedbackUnsure: 'ఇంకా తెలియదు',
+    feedbackSubmitButton: 'అభిప్రాయం పంపండి',
+    feedbackPrivacyNote: 'అనామక అభిప్రాయం మాత్రమే · నిబంధనలు స్వయంచాలకంగా మారవు',
+    feedbackSuccessTitle: 'అభిప్రాయం నమోదైంది',
+    feedbackSuccessDefault: 'ధన్యవాదాలు! మీ అభిప్రాయం సేవ్ చేయబడింది.',
+    feedbackErrorDefault: 'ప్రస్తుతం అభిప్రాయం పంపలేకపోయాము. దయచేసి మళ్ళీ ప్రయత్నించండి.',
     disclaimer:
       'VAARADHI ఒక స్వతంత్ర పౌర సేవా మార్గదర్శక సహాయకం మాత్రమే. ఇది ఏ ప్రభుత్వ సంస్థ, మీసేవ, బ్యాంకు లేదా పోస్టల్ విభాగానికి చెందినది కాదు.',
     accessibilityNote: 'వాయిస్ మరియు కీబోర్డ్ సౌకర్యంతో అందుబాటులో ఉంది',
@@ -99,16 +196,23 @@ export const UI_COPY = {
       'कतार में लगने से पहले प्रमाण-पत्र, आवश्यक दस्तावेज़, शुल्क और काउंटर प्रक्रिया की स्पष्ट जानकारी प्राप्त करें।',
     selectInstitutionTitle: 'सेवा संस्थान चुनें',
     selectInstitutionHint: 'चुनें कि आप आज किस केंद्र पर जा रहे हैं',
-    branchLabel: 'शाखा / स्थान',
-    branchPlaceholder: 'सेवा केंद्र या शाखा का स्थान चुनें या लिखें',
+    branchLabel: 'शाखा / स्थान (डेमो)',
+    otherLocationOption: 'अन्य / कस्टम स्थान',
+    customBranchPlaceholder: 'अपने सेवा केंद्र या शाखा का स्थान लिखें',
     activeDeskLabel: 'चयनित सेवा केंद्र',
     howCanIHelp: 'आज मैं आपकी क्या मदद कर सकता हूँ?',
     speakNow: 'Speak Now',
     listeningNow: 'सुन रहा हूँ… रोकने के लिए दबाएँ',
     voiceSubhint: 'माइक दबाएँ और तेलुगु, हिंदी या अंग्रेज़ी में पूछें',
     voiceListeningHint: 'कृपया अपनी ज़रूरत के प्रमाण-पत्र या सेवा के बारे में बोलें।',
-    voiceFallbackNotice:
-      'वॉइस प्रीव्यू मोड: इस ब्राउज़र में माइक्रोफ़ोन उपलब्ध नहीं है। नीचे लिखकर पूछें या कोई सेवा चुनें।',
+    voiceUnsupportedNotice:
+      'इस ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है। कृपया नीचे टाइप करें या कोई सेवा चुनें।',
+    voicePermissionDeniedNotice:
+      'माइक्रोफ़ोन अनुमति अस्वीकार की गई है। ब्राउज़र सेटिंग में अनुमति दें या नीचे टाइप करें।',
+    voiceNoSpeechNotice:
+      'कोई आवाज़ सुनाई नहीं दी। कृपया "Speak Now" दबाकर फिर से बोलें या नीचे टाइप करें।',
+    voiceErrorNotice:
+      'वॉइस ऑडियो साफ़ नहीं मिला। आप पुनः प्रयास कर सकते हैं या नीचे टाइप कर सकते हैं।',
     orTypeBelow: 'या अपना प्रश्न नीचे लिखें',
     textInputLabel: 'लिखकर पूछें',
     textInputPlaceholder:
@@ -118,12 +222,54 @@ export const UI_COPY = {
     servicesHeading: 'उपलब्ध सेवाएँ —',
     servicesSubheading: 'दस्तावेज़ और प्रक्रिया जानने के लिए किसी सेवा पर टैप करें',
     docsTag: 'दस्तावेज़ व प्रक्रिया',
-    queryPreviewTitle: 'आपका अनुरोध तैयार है',
-    queryPreviewNote:
-      'अगले चरण में AI उत्तर प्रणाली जोड़ी जाएगी। आपका अनुरोध इनके लिए तैयार है:',
-    institutionWord: 'संस्थान',
-    languageWord: 'भाषा',
-    questionWord: 'आपका प्रश्न',
+    loadingGuidance: 'सत्यापित सेवा जानकारी प्राप्त की जा रही है...',
+    errorTitle: 'सहायता सर्वर से संपर्क नहीं हो सका',
+    errorDefault:
+      'Vaaradhi बैकएंड सर्वर से जुड़ नहीं पा रहे हैं। कृपया सुनिश्चित करें कि FastAPI पोर्ट 8000 पर चल रहा है।',
+    retryButton: 'पुनः प्रयास करें',
+    demoModeBadge: 'डेमो मोड · सत्यापित नागरिक जानकारी',
+    aiModeBadge: 'AI सहायता · सत्यापित आधार',
+    listenButton: 'सुनें',
+    stopSpeakingButton: 'ऑडियो रोकें',
+    repeatButton: 'दोबारा सुनें',
+    loadingVoicesButton: 'वॉइस जाँच रहा है...',
+    ttsUnsupported: 'इस ब्राउज़र में वॉइस प्लेबैक उपलब्ध नहीं है।',
+    ttsMissingLanguageVoice:
+      'इस ब्राउज़र या Windows डिवाइस पर हिंदी वॉइस (hi-IN) उपलब्ध नहीं है। गलत उच्चारण से बचने के लिए ऑडियो रोका गया है। हिंदी वॉइस सुनने के लिए Windows Settings (Time & language → Speech → Add voices → Hindi) इंस्टॉल करें या Microsoft Edge उपयोग करें।',
+    ttsPlaybackError:
+      'इस ब्राउज़र में वॉइस प्लेबैक विफल रहा। कृपया डिवाइस ऑडियो जाँचें या नीचे दी गई सूची पढ़ें।',
+    yourQuestionLabel: 'आपका प्रश्न',
+    followUpTitle: 'अपनी सूची सटीक बनाने के लिए प्रश्न चुनें',
+    updateChecklistButton: 'सूची अपडेट करें',
+    infoNeededTitle: 'तैयार रखने योग्य जानकारी',
+    documentsTitle: 'आवश्यक दस्तावेज़ सूची',
+    stepsTitle: 'आवेदन करने के चरण',
+    feesTimelineTitle: 'शुल्क व प्रक्रिया समय',
+    requiresConfirmationTitle: 'जाने से पहले स्थानीय पुष्टि करें',
+    officialSourceLabel: 'अधिकृत पोर्टल',
+    lastVerifiedLabel: 'अंतिम सत्यापन',
+    whatsappTitle: 'WhatsApp दस्तावेज़ सूची',
+    whatsappHint:
+      'WhatsApp खोलने से पहले नीचे दिए संदेश को देखें या संपादित करें। कुछ भी स्वतः नहीं भेजा जाता।',
+    openWhatsAppButton: 'WhatsApp में खोलें',
+    copyMessageButton: 'सूची कॉपी करें',
+    copiedLabel: 'कॉपी हो गया!',
+    feedbackTitle: 'प्रतिक्रिया साझा करें (Share Feedback)',
+    feedbackSubtitle: 'बिना किसी व्यक्तिगत जानकारी के मार्गदर्शन की गुणवत्ता सुधारने में मदद करें।',
+    feedbackHelpfulLabel: 'क्या यह जानकारी उपयोगी थी?',
+    feedbackAccurateLabel: 'क्या दस्तावेज़ सूची सटीक थी?',
+    feedbackRatingLabel: 'अनुभव रेटिंग (1–5)',
+    feedbackSuggestionsLabel: 'सुझाव (वैकल्पिक)',
+    feedbackSuggestionsPlaceholder: 'अपने सुझाव लिखें (फ़ोन, आधार या व्यक्तिगत जानकारी न लिखें)',
+    feedbackYes: 'हाँ',
+    feedbackPartially: 'आंशिक रूप से',
+    feedbackNo: 'नहीं',
+    feedbackUnsure: 'अभी निश्चित नहीं',
+    feedbackSubmitButton: 'प्रतिक्रिया भेजें',
+    feedbackPrivacyNote: 'केवल अनाम प्रतिक्रिया · सत्यापित नियम स्वतः नहीं बदलते',
+    feedbackSuccessTitle: 'प्रतिक्रिया दर्ज हुई',
+    feedbackSuccessDefault: 'धन्यवाद! आपकी प्रतिक्रिया सहेजी गई है।',
+    feedbackErrorDefault: 'अभी प्रतिक्रिया सबमिट नहीं हो सकी। कृपया पुनः प्रयास करें।',
     disclaimer:
       'VAARADHI एक स्वतंत्र नागरिक सेवा मार्गदर्शन सहायक है और किसी भी सरकारी विभाग, मीसेवा, बैंक या डाक प्राधिकरण से संबद्ध नहीं है।',
     accessibilityNote: 'वॉइस और कीबोर्ड उपयोग के लिए सुलभ',
@@ -137,21 +283,75 @@ export const INSTITUTIONS = [
     accent: '#133A6A',
     name: {
       en: 'MeeSeva Centre',
-      te: 'మీసేవ కేంద్రం (MeeSeva)',
-      hi: 'मीसेवा केंद्र (MeeSeva)',
+      te: 'మీసేవ కేంద్రం',
+      hi: 'मीसेवा केंद्र',
     },
     shortDesc: {
-      en: 'Certificates, revenue records & citizen applications',
-      te: 'ధృవీకరణ పత్రాలు, రెవెన్యూ రికార్డులు & దరఖాస్తులు',
-      hi: 'प्रमाण-पत्र, राजस्व अभिलेख और नागरिक आवेदन',
+      en: 'AP MeeSeva certificates, revenue records & applications',
+      te: 'AP మీసేవ ధృవీకరణ పత్రాలు, రెవెన్యూ రికార్డులు & దరఖాస్తులు',
+      hi: 'AP मीसेवा प्रमाण-पत्र, राजस्व अभिलेख और आवेदन',
     },
     branches: [
-      'Ameerpet Service Centre',
-      'Madhapur Citizen Counter',
-      'Vijayawada Central Desk',
-      'Warangal Main Centre',
+      {
+        id: 'ms-vijayawada',
+        label: {
+          en: 'Demo: Vijayawada Central MeeSeva Desk',
+          te: 'డెమో: విజయవాడ సెంట్రల్ మీసేవ కేంద్రం',
+          hi: 'डेमो: विजयवाड़ा सेंट्रल मीसेवा केंद्र',
+        },
+      },
+      {
+        id: 'ms-visakhapatnam',
+        label: {
+          en: 'Demo: Visakhapatnam Zone MeeSeva Counter',
+          te: 'డెమో: విశాఖపట్నం జోన్ మీసేవ కౌంటర్',
+          hi: 'डेमो: विशाखापत्तनम ज़ोन मीसेवा काउंटर',
+        },
+      },
+      {
+        id: 'ms-tirupati',
+        label: {
+          en: 'Demo: Tirupati Town MeeSeva Centre',
+          te: 'డెమో: తిరుపతి పట్టణ మీసేవ కేంద్రం',
+          hi: 'डेमो: तिरुपति नगर मीसेवा केंद्र',
+        },
+      },
+      {
+        id: 'ms-guntur',
+        label: {
+          en: 'Demo: Guntur Ward Sachivalayam Desk',
+          te: 'డెమో: గుంటూరు వార్డు సచివాలయ కేంద్రం',
+          hi: 'डेमो: गुंटूर वार्ड सचिवालय डेस्क',
+        },
+      },
+      {
+        id: 'ms-kakinada',
+        label: {
+          en: 'Demo: Kakinada Mandal MeeSeva Counter',
+          te: 'డెమో: కాకినాడ మండల మీసేవ కౌంటర్',
+          hi: 'डेमो: काकीनाडा मंडल मीसेवा काउंटर',
+        },
+      },
     ],
     services: [
+      {
+        id: 'birth-cert',
+        title: {
+          en: 'Birth Certificate',
+          te: 'జనన ధృవీకరణ పత్రం',
+          hi: 'जन्म प्रमाण पत्र',
+        },
+        summary: {
+          en: 'Already registered copy, Late Registration (>1 year), or corrections',
+          te: 'నమోదైన కాపీ, ఆలస్య నమోదు (>1 ఏడాది), లేదా సవరణలు',
+          hi: 'पहले से पंजीकृत प्रति, विलंबित पंजीकरण (>1 वर्ष), या सुधार',
+        },
+        sampleQuestion: {
+          en: 'What documents and steps are needed for an AP MeeSeva Birth Certificate?',
+          te: 'AP మీసేవలో జనన ధృవీకరణ పత్రానికి ఏ పత్రాలు మరియు దశలు అవసరం?',
+          hi: 'AP मीसेवा में जन्म प्रमाण पत्र के लिए कौन-से दस्तावेज़ और चरण आवश्यक हैं?',
+        },
+      },
       {
         id: 'income-cert',
         title: {
@@ -160,68 +360,50 @@ export const INSTITUTIONS = [
           hi: 'आय प्रमाण पत्र',
         },
         summary: {
-          en: 'Aadhaar, Ration Card, salary/affidavit proof & application form',
-          te: 'ఆధార్, రేషన్ కార్డు, ఆదాయ వివరాలు & దరఖాస్తు ఫారం',
-          hi: 'आधार, राशन कार्ड, आय प्रमाण/शपथ पत्र व आवेदन फॉर्म',
+          en: 'Aadhaar, address proof, Rice Card (if available) & income proof',
+          te: 'ఆధార్, చిరునామా ఆధారం, రైస్ కార్డు & ఆదాయ వివరాలు',
+          hi: 'आधार, पता प्रमाण, राइस कार्ड (यदि हो) व आय प्रमाण',
         },
         sampleQuestion: {
-          en: 'What documents and steps are needed for an Income Certificate at MeeSeva?',
-          te: 'మీసేవలో ఆదాయ ధృవీకరణ పత్రానికి ఏ పత్రాలు మరియు దశలు అవసరం?',
-          hi: 'मीसेवा केंद्र से आय प्रमाण पत्र बनवाने के लिए कौन-से दस्तावेज़ और प्रक्रिया है?',
+          en: 'What documents are required for an Income Certificate at AP MeeSeva?',
+          te: 'AP మీసేవలో ఆదాయ ధృవీకరణ పత్రానికి ఏ పత్రాలు అవసరం?',
+          hi: 'AP मीसेवा से आय प्रमाण पत्र बनवाने के लिए कौन-से दस्तावेज़ चाहिए?',
         },
       },
       {
         id: 'caste-cert',
         title: {
-          en: 'Caste / Community Certificate',
-          te: 'కుల ధృవీకరణ పత్రం',
-          hi: 'जाति प्रमाण पत्र',
+          en: 'Caste / Integrated Certificate',
+          te: 'కుల / ఇంటిగ్రేటెడ్ ధృవీకరణ పత్రం',
+          hi: 'जाति / एकीकृत प्रमाण पत्र',
         },
         summary: {
-          en: 'Family caste record, school bonafide, Aadhaar & local verification',
-          te: 'కుటుంబ కుల ఆధారాలు, పాఠశాల బోనాఫైడ్, ఆధార్',
-          hi: 'पारिवारिक जाति प्रमाण, स्कूल बोनाफाइड, आधार कार्ड',
+          en: 'Community, Nativity & DOB proof, school records & family caste copy',
+          te: 'కులం, స్థానికత & పుట్టిన తేదీ ఆధారం, స్టడీ సర్టిఫికెట్లు',
+          hi: 'समुदाय, मूल निवास व जन्म तिथि प्रमाण, स्कूल रिकॉर्ड व पारिवारिक जाति प्रति',
         },
         sampleQuestion: {
-          en: 'How do I apply for a Caste Certificate and what proofs are accepted?',
-          te: 'కుల ధృవీకరణ పత్రానికి ఎలా దరఖాస్తు చేయాలి మరియు ఏ ఆధారాలు కావాలి?',
-          hi: 'जाति प्रमाण पत्र के लिए आवेदन कैसे करें और कौन-से प्रमाण मान्य हैं?',
+          en: 'How do I apply for a Caste (Integrated) Certificate at AP MeeSeva?',
+          te: 'AP మీసేవలో కుల (ఇంటిగ్రేటెడ్) ధృవీకరణ పత్రానికి ఎలా దరఖాస్తు చేయాలి?',
+          hi: 'AP मीसेवा से जाति (एकीकृत) प्रमाण पत्र के लिए आवेदन कैसे करें?',
         },
       },
       {
-        id: 'birth-death',
+        id: 'residence-cert',
         title: {
-          en: 'Birth & Death Certificate',
-          te: 'జనన & మరణ ధృవీకరణ పత్రం',
-          hi: 'जन्म एवं मृत्यु प्रमाण पत्र',
+          en: 'Residence Certificate',
+          te: 'నివాస ధృవీకరణ పత్రం',
+          hi: 'निवास प्रमाण पत्र',
         },
         summary: {
-          en: 'Hospital discharge summary, parent IDs & late registration affidavit',
-          te: 'ఆసుపత్రి నివేదిక, తల్లిదండ్రుల గుర్తింపు పత్రాలు',
-          hi: 'अस्पताल रिपोर्ट, माता-पिता का पहचान पत्र व पंजीकरण फॉर्म',
+          en: 'General or Passport format with ID proof, utility/house tax bill & photo',
+          te: 'సాధారణ లేదా పాస్‌పోర్ట్ రకం: గుర్తింపు కార్డు, ఇంటి పన్ను/కరెంట్ బిల్లు',
+          hi: 'सामान्य या पासपोर्ट प्रारूप: पहचान पत्र, बिजली/मकान कर बिल व फ़ोटो',
         },
         sampleQuestion: {
-          en: 'What is the procedure to get a Birth Certificate copy at MeeSeva?',
-          te: 'మీసేవలో జనన ధృవీకరణ పత్రం పొందే విధానం ఏమిటి?',
-          hi: 'मीसेवा से जन्म प्रमाण पत्र की प्रति प्राप्त करने की प्रक्रिया क्या है?',
-        },
-      },
-      {
-        id: 'land-ec',
-        title: {
-          en: 'Encumbrance Certificate (EC) & Pahani',
-          te: 'ఈసీ (EC) & పహాణీ / అడంగల్',
-          hi: 'भारमुक्त प्रमाण पत्र (EC) व भूमि अभिलेख',
-        },
-        summary: {
-          en: 'Survey number, SRO document number, registration year & ID proof',
-          te: 'సర్వే నంబర్, రిజిస్ట్రేషన్ డాక్యుమెంట్ నంబర్ & సంవత్సరం',
-          hi: 'सर्वे नंबर, पंजीकरण दस्तावेज़ संख्या, वर्ष और पहचान पत्र',
-        },
-        sampleQuestion: {
-          en: 'What details do I need to bring for an Encumbrance Certificate (EC)?',
-          te: 'ఈసీ (EC) తీసుకోవడానికి ఏ వివరాలు తీసుకురావాలి?',
-          hi: 'भारमुक्त प्रमाण पत्र (EC) के लिए कौन-सी जानकारी साथ लानी होगी?',
+          en: 'What documents do I need for a Residence Certificate via AP MeeSeva?',
+          te: 'AP మీసేవ ద్వారా నివాస ధృవీకరణ పత్రానికి ఏ పత్రాలు కావాలి?',
+          hi: 'AP मीसेवा के माध्यम से निवास प्रमाण पत्र के लिए क्या दस्तावेज़ चाहिए?',
         },
       },
     ],
@@ -232,8 +414,8 @@ export const INSTITUTIONS = [
     accent: '#1B5E20',
     name: {
       en: 'Banks',
-      te: 'బ్యాంకులు (Banks)',
-      hi: 'बैंक (Banks)',
+      te: 'బ్యాంకులు',
+      hi: 'बैंक',
     },
     shortDesc: {
       en: 'Account KYC, passbook, cards, DBT seeding & transfers',
@@ -241,10 +423,46 @@ export const INSTITUTIONS = [
       hi: 'खाता केवाईसी, पासबुक, कार्ड, DBT सीडिंग व ट्रांसफर',
     },
     branches: [
-      'City Main Bank Branch',
-      'District Central Bank Branch',
-      'Local Town Bank Branch',
-      'Regional Rural Bank Branch',
+      {
+        id: 'bank-city-main',
+        label: {
+          en: 'Demo: City Main Bank Branch',
+          te: 'డెమో: నగర ప్రధాన బ్యాంకు శాఖ',
+          hi: 'डेमो: शहर मुख्य बैंक शाखा',
+        },
+      },
+      {
+        id: 'bank-district-central',
+        label: {
+          en: 'Demo: District Central Bank Branch',
+          te: 'డెమో: జిల్లా కేంద్ర బ్యాంకు శాఖ',
+          hi: 'डेमो: जिला केंद्रीय बैंक शाखा',
+        },
+      },
+      {
+        id: 'bank-local-town',
+        label: {
+          en: 'Demo: Local Town Bank Branch',
+          te: 'డెమో: స్థానిక పట్టణ బ్యాంకు శాఖ',
+          hi: 'डेमो: स्थानीय नगर बैंक शाखा',
+        },
+      },
+      {
+        id: 'bank-rural',
+        label: {
+          en: 'Demo: Regional Rural Bank Branch',
+          te: 'డెమో: ప్రాంతీయ గ్రామీణ బ్యాంకు శాఖ',
+          hi: 'डेमो: क्षेत्रीय ग्रामीण बैंक शाखा',
+        },
+      },
+      {
+        id: 'bank-mandal',
+        label: {
+          en: 'Demo: Mandal / Block Bank Counter',
+          te: 'డెమో: మండల బ్యాంకు కౌంటర్',
+          hi: 'डेमो: मंडल / ब्लॉक बैंक काउंटर',
+        },
+      },
     ],
     services: [
       {
@@ -327,8 +545,8 @@ export const INSTITUTIONS = [
     accent: '#B45309',
     name: {
       en: 'Post Office',
-      te: 'పోస్ట్ ఆఫీస్ (Post Office)',
-      hi: 'डाकघर (Post Office)',
+      te: 'పోస్ట్ ఆఫీస్',
+      hi: 'डाकघर',
     },
     shortDesc: {
       en: 'Speed Post, savings schemes, IPPB & Aadhaar desks',
@@ -336,10 +554,46 @@ export const INSTITUTIONS = [
       hi: 'स्पीड पोस्ट, बचत योजनाएँ, IPPB व आधार सेवाएँ',
     },
     branches: [
-      'City Head Post Office',
-      'Sub Post Office — Town Centre',
-      'District GPO Counter',
-      'Local Post Office Desk',
+      {
+        id: 'po-head',
+        label: {
+          en: 'Demo: City Head Post Office',
+          te: 'డెమో: నగర ప్రధాన తపాలా కార్యాలయం',
+          hi: 'डेमो: शहर प्रधान डाकघर',
+        },
+      },
+      {
+        id: 'po-sub-town',
+        label: {
+          en: 'Demo: Sub Post Office — Town Centre',
+          te: 'డెమో: సబ్ పోస్ట్ ఆఫీస్ — పట్టణ కేంద్రం',
+          hi: 'डेमो: उप डाकघर — नगर केंद्र',
+        },
+      },
+      {
+        id: 'po-gpo',
+        label: {
+          en: 'Demo: District GPO Counter',
+          te: 'డెమో: జిల్లా GPO కౌంటర్',
+          hi: 'डेमो: जिला GPO काउंटर',
+        },
+      },
+      {
+        id: 'po-branch-rural',
+        label: {
+          en: 'Demo: Village Branch Post Office',
+          te: 'డెమో: గ్రామ శాఖ పోస్ట్ ఆఫీస్',
+          hi: 'डेमो: ग्रामीण शाखा डाकघर',
+        },
+      },
+      {
+        id: 'po-aadhaar-desk',
+        label: {
+          en: 'Demo: Local Post Office Aadhaar Desk',
+          te: 'డెమో: స్థానిక పోస్ట్ ఆఫీస్ ఆధార్ కౌంటర్',
+          hi: 'डेमो: स्थानीय डाकघर आधार काउंटर',
+        },
+      },
     ],
     services: [
       {
@@ -393,7 +647,7 @@ export const INSTITUTIONS = [
         sampleQuestion: {
           en: 'What are the rules and tracking steps for sending important documents via Speed Post?',
           te: 'స్పీడ్ పోస్ట్ ద్వారా ముఖ్య పత్రాలు పంపే విధానం మరియు ట్రాకింగ్ ఎలా?',
-          hi: 'स्పీड पोस्ट से ज़रूरी दस्तावेज़ भेजने और ट्रैक करने की प्रक्रिया क्या है?',
+          hi: 'स्पीड पोस्ट से ज़रूरी दस्तावेज़ भेजने और ट्रैक करने की प्रक्रिया क्या है?',
         },
       },
       {
@@ -422,8 +676,8 @@ export const INSTITUTIONS = [
     accent: '#0F4C5C',
     name: {
       en: 'Other Civic Services',
-      te: 'ఇతర పౌర సేవలు (Other Civic)',
-      hi: 'अन्य नागरिक सेवाएँ (Other Civic)',
+      te: 'ఇతర పౌర సేవలు',
+      hi: 'अन्य नागरिक सेवाएँ',
     },
     shortDesc: {
       en: 'Ration card, Voter ID, municipal & utility counters',
@@ -431,10 +685,46 @@ export const INSTITUTIONS = [
       hi: 'राशन कार्ड, वोटर आईडी, नगर निगम व उपयोगिता सेवाएँ',
     },
     branches: [
-      'Municipal Citizen Desk',
-      'Mandal / Taluk Office Desk',
-      'District Facilitation Centre',
-      'Civic Utility Counter',
+      {
+        id: 'civic-municipal',
+        label: {
+          en: 'Demo: Municipal Citizen Service Desk',
+          te: 'డెమో: మునిసిపల్ పౌర సేవా కేంద్రం',
+          hi: 'डेमो: नगर निगम नागरिक सेवा डेस्क',
+        },
+      },
+      {
+        id: 'civic-mandal',
+        label: {
+          en: 'Demo: Mandal / Taluk Office Desk',
+          te: 'డెమో: మండల / తాలూకా కార్యాలయ కౌంటర్',
+          hi: 'डेमो: मंडल / तहसील कार्यालय डेस्क',
+        },
+      },
+      {
+        id: 'civic-district',
+        label: {
+          en: 'Demo: District Facilitation Centre',
+          te: 'డెమో: జిల్లా పౌర సహాయ కేంద్రం',
+          hi: 'डेमो: जिला सुविधा केंद्र',
+        },
+      },
+      {
+        id: 'civic-panchayat',
+        label: {
+          en: 'Demo: Gram Panchayat Citizen Counter',
+          te: 'డెమో: గ్రామ పంచాయతీ పౌర కౌంటర్',
+          hi: 'डेमो: ग्राम पंचायत नागरिक काउंटर',
+        },
+      },
+      {
+        id: 'civic-utility',
+        label: {
+          en: 'Demo: Civic Utility Billing & Tax Desk',
+          te: 'డెమో: పౌర యుటిలిటీ & పన్నుల కౌంటర్',
+          hi: 'डेमो: नागरिक उपयोगिता एवं कर डेस्क',
+        },
+      },
     ],
     services: [
       {

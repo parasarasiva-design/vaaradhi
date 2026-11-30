@@ -1,23 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Mic, MicOff, Send, X } from 'lucide-react';
+import { Mic, MicOff, Send, X } from 'lucide-react';
 import { LANGUAGES } from '../data/civicData';
 
 export function VoiceDeskCenter({
-  institution,
   language,
   copy,
   queryText,
   onQueryTextChange,
-  submittedQuery,
   onSubmitQuery,
   onClearQuery,
 }) {
   const [isListening, setIsListening] = useState(false);
-  const [voiceFallback, setVoiceFallback] = useState(false);
+  const [voiceNoticeState, setVoiceNoticeState] = useState(null);
   const recognitionRef = useRef(null);
 
   const selectedLanguageMeta =
     LANGUAGES.find((item) => item.code === language) || LANGUAGES[0];
+  const voiceNotice =
+    voiceNoticeState && voiceNoticeState.lang === language ? voiceNoticeState.text : '';
+
+  const setVoiceNotice = (text) => {
+    setVoiceNoticeState(text ? { lang: language, text } : null);
+  };
 
   useEffect(() => {
     return () => {
@@ -47,8 +51,8 @@ export function VoiceDeskCenter({
       (window.SpeechRecognition || window.webkitSpeechRecognition);
 
     if (!SpeechRecognition) {
-      setVoiceFallback(true);
-      setIsListening(true);
+      setVoiceNotice(copy.voiceUnsupportedNotice);
+      setIsListening(false);
       return;
     }
 
@@ -65,12 +69,20 @@ export function VoiceDeskCenter({
         }
         onQueryTextChange(transcript);
         if (event.results[event.results.length - 1].isFinal && transcript.trim()) {
+          setVoiceNotice('');
           onSubmitQuery(transcript.trim());
         }
       };
 
-      recognition.onerror = () => {
-        setVoiceFallback(true);
+      recognition.onerror = (event) => {
+        const code = event?.error || '';
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          setVoiceNotice(copy.voicePermissionDeniedNotice);
+        } else if (code === 'no-speech') {
+          setVoiceNotice(copy.voiceNoSpeechNotice);
+        } else {
+          setVoiceNotice(copy.voiceErrorNotice);
+        }
         setIsListening(false);
         recognitionRef.current = null;
       };
@@ -81,11 +93,11 @@ export function VoiceDeskCenter({
       };
 
       recognitionRef.current = recognition;
-      setVoiceFallback(false);
+      setVoiceNotice('');
       setIsListening(true);
       recognition.start();
     } catch {
-      setVoiceFallback(true);
+      setVoiceNotice(copy.voiceErrorNotice);
       setIsListening(false);
     }
   };
@@ -94,6 +106,7 @@ export function VoiceDeskCenter({
     e.preventDefault();
     const trimmed = queryText.trim();
     if (!trimmed) return;
+    setVoiceNotice('');
     onSubmitQuery(trimmed);
   };
 
@@ -130,9 +143,9 @@ export function VoiceDeskCenter({
           {isListening ? copy.voiceListeningHint : copy.voiceSubhint}
         </p>
 
-        {voiceFallback && (
+        {voiceNotice && (
           <p className="voice-fallback-notice" role="status">
-            {copy.voiceFallbackNotice}
+            {voiceNotice}
           </p>
         )}
       </div>
@@ -172,30 +185,6 @@ export function VoiceDeskCenter({
           </button>
         </div>
       </form>
-
-      {submittedQuery && (
-        <div className="query-preview-card" role="status" aria-live="polite">
-          <div className="query-preview-card__header">
-            <CheckCircle2 size={18} aria-hidden="true" />
-            <strong>{copy.queryPreviewTitle}</strong>
-          </div>
-          <p className="query-preview-card__note">{copy.queryPreviewNote}</p>
-          <dl className="query-preview-card__meta">
-            <div>
-              <dt>{copy.institutionWord}</dt>
-              <dd>{institution.name[language]}</dd>
-            </div>
-            <div>
-              <dt>{copy.languageWord}</dt>
-              <dd>{selectedLanguageMeta.nativeLabel}</dd>
-            </div>
-            <div className="query-preview-card__question">
-              <dt>{copy.questionWord}</dt>
-              <dd>“{submittedQuery}”</dd>
-            </div>
-          </dl>
-        </div>
-      )}
     </section>
   );
 }

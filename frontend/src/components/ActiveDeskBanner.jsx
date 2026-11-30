@@ -7,15 +7,21 @@ const ICON_MAP = {
   compass: Compass,
 };
 
+export const CUSTOM_BRANCH_VALUE = '__custom__';
+
 export function ActiveDeskBanner({
   institution,
-  branch,
-  onBranchChange,
+  branchSelection,
+  onSelectPresetBranch,
+  onCustomBranchChange,
   language,
   copy,
 }) {
   const Icon = ICON_MAP[institution.icon] || Building2;
-  const datalistId = `branch-options-${institution.id}`;
+  const selectValue =
+    branchSelection.mode === 'custom'
+      ? CUSTOM_BRANCH_VALUE
+      : branchSelection.branchId;
 
   return (
     <section
@@ -36,25 +42,38 @@ export function ActiveDeskBanner({
       </div>
 
       <div className="active-desk-banner__location-field">
-        <label htmlFor="desk-branch-input" className="location-field__label">
+        <label htmlFor="desk-branch-select" className="location-field__label">
           <MapPin size={14} aria-hidden="true" />
           <span>{copy.branchLabel}</span>
         </label>
-        <input
-          id="desk-branch-input"
-          type="text"
-          list={datalistId}
-          className="location-field__input"
-          value={branch}
-          onChange={(e) => onBranchChange(e.target.value)}
-          placeholder={copy.branchPlaceholder}
-          autoComplete="off"
-        />
-        <datalist id={datalistId}>
-          {institution.branches.map((branchOption) => (
-            <option key={branchOption} value={branchOption} />
-          ))}
-        </datalist>
+
+        <div className="location-field__controls">
+          <select
+            id="desk-branch-select"
+            className="location-field__select"
+            value={selectValue}
+            onChange={(e) => onSelectPresetBranch(e.target.value)}
+          >
+            {institution.branches.map((branchOption) => (
+              <option key={branchOption.id} value={branchOption.id}>
+                {branchOption.label[language]}
+              </option>
+            ))}
+            <option value={CUSTOM_BRANCH_VALUE}>{copy.otherLocationOption}</option>
+          </select>
+
+          {branchSelection.mode === 'custom' && (
+            <input
+              id="desk-branch-custom-input"
+              type="text"
+              className="location-field__input"
+              value={branchSelection.customText}
+              onChange={(e) => onCustomBranchChange(e.target.value)}
+              placeholder={copy.customBranchPlaceholder}
+              aria-label={copy.customBranchPlaceholder}
+            />
+          )}
+        </div>
       </div>
     </section>
   );
