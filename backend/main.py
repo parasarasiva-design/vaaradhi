@@ -1,8 +1,9 @@
 import os
 import urllib.parse
 from contextlib import asynccontextmanager
-from typing import Dict, Literal, Optional
+from typing import Dict, List, Literal, Optional
 
+import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -14,6 +15,23 @@ from data.ap_meeseva_services import (
 )
 from services.feedback_store import init_feedback_db, save_feedback
 from services.guidance_engine import generate_guidance, normalize_language
+
+
+def parse_allowed_origins() -> List[str]:
+    """Build normalized CORS origin list from ALLOWED_ORIGINS and optional FRONTEND_URL."""
+    raw_origins = os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    )
+    origins = [
+        origin.strip().rstrip("/")
+        for origin in raw_origins.split(",")
+        if origin.strip()
+    ]
+    frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+    if frontend_url and frontend_url not in origins:
+        origins.append(frontend_url)
+    return origins
 
 
 @asynccontextmanager
@@ -29,16 +47,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-raw_origins = os.getenv(
-    "ALLOWED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173",
-)
-allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+allowed_origins = parse_allowed_origins()
+allowed_origin_regex = os.getenv("ALLOWED_ORIGIN_REGEX", "").strip() or None
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_credentials=True,
+    allow_origin_regex=allowed_origin_regex,
+    allow_credentials="*" not in allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -169,3 +185,9 @@ def submit_citizen_feedback(payload: FeedbackRequest):
         "feedback_id": feedback_id,
         "message": FEEDBACK_ACK[payload.language],
     }
+
+
+if __name__ == "__main__":
+    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("main:app", host=host, port=port)

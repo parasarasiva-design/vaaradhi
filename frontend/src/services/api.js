@@ -1,6 +1,16 @@
+const RAW_ENV_API_URL = (import.meta.env.VITE_API_BASE_URL || '').trim();
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+  RAW_ENV_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')
 ).replace(/\/+$/, '');
+
+function getApiBaseUrl() {
+  if (!API_BASE_URL) {
+    throw new Error(
+      'Backend API URL is not configured. Set VITE_API_BASE_URL in your deployment environment.'
+    );
+  }
+  return API_BASE_URL;
+}
 
 export async function fetchGuidance({
   query,
@@ -9,13 +19,14 @@ export async function fetchGuidance({
   language,
   serviceId = null,
   followUpAnswers = {},
-  timeoutMs = 10000,
+  timeoutMs = 15000,
 }) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/guidance`, {
+    const baseUrl = getApiBaseUrl();
+    const response = await fetch(`${baseUrl}/api/guidance`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -59,13 +70,14 @@ export async function submitFeedback({
   checklistAccurate,
   rating,
   suggestions = '',
-  timeoutMs = 10000,
+  timeoutMs = 15000,
 }) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/feedback`, {
+    const baseUrl = getApiBaseUrl();
+    const response = await fetch(`${baseUrl}/api/feedback`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

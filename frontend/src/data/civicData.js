@@ -47,7 +47,7 @@ export const UI_COPY = {
     loadingGuidance: 'Checking verified service requirements...',
     errorTitle: 'Could not reach the guidance desk',
     errorDefault:
-      'Unable to connect to the Vaaradhi backend server. Make sure FastAPI is running on port 8000.',
+      'Unable to connect to the Vaaradhi guidance server. Please try again in a moment.',
     retryButton: 'Retry',
     demoModeBadge: 'Demo Mode · Verified Civic Data',
     aiModeBadge: 'AI Assisted · Grounded',
@@ -137,7 +137,7 @@ export const UI_COPY = {
     loadingGuidance: 'నిర్ధారిత సేవా వివరాలు తెస్తున్నాము...',
     errorTitle: 'సహాయ సర్వర్‌తో కనెక్ట్ కాలేదు',
     errorDefault:
-      'Vaaradhi బ్యాకెండ్ సర్వర్‌తో కనెక్ట్ కాలేదు. FastAPI పోర్ట్ 8000 పై నడుస్తుందో లేదో చూడండి.',
+      'Vaaradhi సహాయ సర్వర్‌తో కనెక్ట్ కాలేదు. దయచేసి కాసేపట్లో మళ్ళీ ప్రయత్నించండి.',
     retryButton: 'మళ్ళీ ప్రయత్నించండి',
     demoModeBadge: 'డెమో మోడ్ · నిర్ధారిత పౌర సమాచారం',
     aiModeBadge: 'AI సహాయంతో · నిర్ధారిత సమాచారం',
@@ -228,7 +228,7 @@ export const UI_COPY = {
     loadingGuidance: 'सत्यापित सेवा जानकारी प्राप्त की जा रही है...',
     errorTitle: 'सहायता सर्वर से संपर्क नहीं हो सका',
     errorDefault:
-      'Vaaradhi बैकएंड सर्वर से जुड़ नहीं पा रहे हैं। कृपया सुनिश्चित करें कि FastAPI पोर्ट 8000 पर चल रहा है।',
+      'Vaaradhi सहायता सर्वर से जुड़ नहीं पा रहे हैं। कृपया कुछ क्षण बाद पुनः प्रयास करें।',
     retryButton: 'पुनः प्रयास करें',
     demoModeBadge: 'डेमो मोड · सत्यापित नागरिक जानकारी',
     aiModeBadge: 'AI सहायता · सत्यापित आधार',

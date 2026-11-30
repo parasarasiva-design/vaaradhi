@@ -22,6 +22,7 @@ from main import (  # noqa: E402
     health,
     home,
     list_services,
+    parse_allowed_origins,
     submit_citizen_feedback,
 )
 
@@ -213,6 +214,51 @@ class VaaradhiBackendTests(unittest.TestCase):
                     os.environ.pop("FEEDBACK_DB_PATH", None)
                 else:
                     os.environ["FEEDBACK_DB_PATH"] = prev_env
+
+    def test_cors_origin_parsing_and_demo_mode_without_api_key(self):
+        prev_allowed = os.environ.get("ALLOWED_ORIGINS")
+        prev_frontend = os.environ.get("FRONTEND_URL")
+        prev_demo = os.environ.get("DEMO_MODE")
+        prev_key = os.environ.get("GEMINI_API_KEY")
+
+        try:
+            os.environ["ALLOWED_ORIGINS"] = "https://vaaradhi.vercel.app/, http://localhost:5173/"
+            os.environ["FRONTEND_URL"] = "https://custom-vaaradhi.vercel.app/"
+            origins = parse_allowed_origins()
+            self.assertEqual(
+                origins,
+                [
+                    "https://vaaradhi.vercel.app",
+                    "http://localhost:5173",
+                    "https://custom-vaaradhi.vercel.app",
+                ],
+            )
+
+            # Even if DEMO_MODE=false, missing GEMINI_API_KEY must fall back cleanly to Demo Mode
+            os.environ["DEMO_MODE"] = "false"
+            os.environ["GEMINI_API_KEY"] = ""
+            res = get_civic_guidance(
+                GuidanceRequest(
+                    query="Income certificate",
+                    institution="meeseva",
+                    branch="Vijayawada Central MeeSeva Desk",
+                    language="en",
+                    service_id="income-cert",
+                )
+            )
+            self.assertEqual(res["mode"], "demo")
+            self.assertEqual(res["matched_service_id"], "income-cert")
+        finally:
+            for key, prev in (
+                ("ALLOWED_ORIGINS", prev_allowed),
+                ("FRONTEND_URL", prev_frontend),
+                ("DEMO_MODE", prev_demo),
+                ("GEMINI_API_KEY", prev_key),
+            ):
+                if prev is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = prev
 
 
 if __name__ == "__main__":

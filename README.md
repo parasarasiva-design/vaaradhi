@@ -161,6 +161,37 @@ docker compose up --build
 
 ---
 
+## Production Deployment (Render + Vercel)
+
+### 1. Deploy Backend on Render (FastAPI)
+
+1. Create a new **Web Service** on Render connected to `https://github.com/parasarasiva-design/vaaradhi`.
+2. Set **Root Directory** to `backend`.
+3. Choose **Python 3** (or **Docker** using `backend/Dockerfile`):
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+4. Configure Render **Environment Variables**:
+   - `DEMO_MODE=true` *(works without any paid API key)*
+   - `PYTHON_VERSION=3.13.7` *(recommended when using native Python runtime)*
+   - `ALLOWED_ORIGINS=https://your-app.vercel.app` *(update once Vercel URL is created; comma-separated for multiple domains)*
+   - `ALLOWED_ORIGIN_REGEX=https://.*\.vercel\.app` *(optional, allows Vercel preview URLs)*
+   - `GEMINI_API_KEY=` *(optional; only needed if setting `DEMO_MODE=false`)*
+5. Verify deployment by opening `https://<your-render-service>.onrender.com/health`.
+
+### 2. Deploy Frontend on Vercel (React + Vite)
+
+1. Import `https://github.com/parasarasiva-design/vaaradhi` into Vercel.
+2. Set **Root Directory** to `frontend`.
+3. Confirm build settings (auto-detected for Vite):
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Add Vercel **Environment Variable**:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` *(no trailing slash)*
+5. Deploy, then copy your live Vercel URL (e.g., `https://vaaradhi.vercel.app`) into Render's `ALLOWED_ORIGINS` (or `FRONTEND_URL`) environment variable and redeploy/restart Render if needed.
+
+---
+
 ## API Endpoints
 
 | Method | Endpoint | Purpose |
