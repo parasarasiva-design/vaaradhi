@@ -55,7 +55,7 @@ class VaaradhiBackendTests(unittest.TestCase):
                     GuidanceRequest(
                         query=query,
                         institution="meeseva",
-                        branch="Demo: Vijayawada Central MeeSeva Desk",
+                        branch="Vijayawada Central MeeSeva Desk",
                         language=lang,
                     )
                 )
@@ -70,7 +70,7 @@ class VaaradhiBackendTests(unittest.TestCase):
             GuidanceRequest(
                 query="birth certificate",
                 institution="meeseva",
-                branch="Demo: Vijayawada Central MeeSeva Desk",
+                branch="Vijayawada Central MeeSeva Desk",
                 language="en",
                 service_id="birth-cert",
             )
@@ -81,7 +81,7 @@ class VaaradhiBackendTests(unittest.TestCase):
             GuidanceRequest(
                 query="birth certificate",
                 institution="meeseva",
-                branch="Demo: Vijayawada Central MeeSeva Desk",
+                branch="Vijayawada Central MeeSeva Desk",
                 language="en",
                 service_id="birth-cert",
                 follow_up_answers={"birth_case": "late", "area_type": "rural"},
@@ -97,7 +97,7 @@ class VaaradhiBackendTests(unittest.TestCase):
             GuidanceRequest(
                 query="Re-KYC documents",
                 institution="banks",
-                branch="Demo: City Main Bank Branch",
+                branch="City Main Bank Branch",
                 language="en",
             )
         )
@@ -130,7 +130,7 @@ class VaaradhiBackendTests(unittest.TestCase):
                     GuidanceRequest(
                         query="Income certificate",
                         institution="meeseva",
-                        branch="Demo: Vijayawada Central MeeSeva Desk",
+                        branch="Vijayawada Central MeeSeva Desk",
                         language="en",
                         service_id="income-cert",
                     )
@@ -178,7 +178,7 @@ class VaaradhiBackendTests(unittest.TestCase):
                     GuidanceRequest(
                         query="Income certificate",
                         institution="meeseva",
-                        branch="Demo: Vijayawada Central MeeSeva Desk",
+                        branch="Vijayawada Central MeeSeva Desk",
                         language="en",
                         service_id="income-cert",
                     )

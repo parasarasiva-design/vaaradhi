@@ -99,7 +99,7 @@ vaaradhi/
 | **Post Office** *(demo branches)* | **General Preparation Guidance** | General savings, IPPB & Aadhaar counter prep (marked for local post office confirmation) |
 | **Other Civic Services** *(demo desks)* | **General Preparation Guidance** | General ration, voter, municipal & passport prep (marked for department confirmation) |
 
-*Note: All branch/location dropdown items are clearly labelled as **Demo** sample locations and use generic names without inventing real bank branches.*
+*Note: Dropdown locations are generic sample locations provided for demonstration purposes (with an **Other / Custom Location** option), without inventing real bank branch names.*
 
 ---
 

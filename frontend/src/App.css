@@ -100,21 +100,24 @@
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
-  opacity: 0.82;
   cursor: pointer;
   min-height: 36px;
-  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .lang-pill:hover {
-  opacity: 1;
+  background-color: var(--bg-hover);
   color: var(--text-primary);
 }
 
 .lang-pill--active {
   background-color: var(--civic-navy);
   color: #ffffff;
-  opacity: 1;
+}
+
+.lang-pill--active:hover {
+  background-color: var(--civic-navy);
+  color: #ffffff;
 }
 
 .lang-pill--active:hover {
@@ -348,6 +351,13 @@
 
 .location-field__input::placeholder {
   color: var(--text-muted);
+}
+
+.location-field__note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.3;
 }
 
 /* Central Voice Assistance Desk */

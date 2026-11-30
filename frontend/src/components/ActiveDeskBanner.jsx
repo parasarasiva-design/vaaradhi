@@ -73,6 +73,8 @@ export function ActiveDeskBanner({
               aria-label={copy.customBranchPlaceholder}
             />
           )}
+
+          <p className="location-field__note">{copy.branchDemoNote}</p>
         </div>
       </div>
     </section>
