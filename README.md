@@ -1,118 +1,153 @@
-# VAARADHI
+# VAARADHI — Voice-First Civic Service Guidance Assistant
 
-**A Voice-First Multilingual Civic Service Guidance Assistant for Indian Citizens**
+**Built for the Scalar × Wispr Hackathon**
 
-> **Important Disclaimer:** Vaaradhi is an independent citizen service guidance assistant. It is **not** affiliated with any government agency, Andhra Pradesh MeeSeva, Grama/Ward Sachivalayam, bank, or postal authority. Always confirm exact fees, local counter requirements, and processing timelines at your nearest service centre or official government portal.
+VAARADHI ("bridge") is a voice-first, multilingual civic service guidance assistant that helps Indian citizens understand required documents, eligibility context, and application procedures before visiting MeeSeva centres, banks, post offices, and local civic offices.
+
+> **Independent Citizen Tool:** Vaaradhi is an independent student/hackathon prototype and is **not** affiliated with any government agency, Andhra Pradesh MeeSeva, Grama/Ward Sachivalayam, bank, or India Post. Always confirm exact fees, counter rules, and turnaround timelines at your local service centre or official government portal.
 
 ---
 
-## Problem Statement & Motivation
+## Links & Deployment
 
-Every day, millions of Indian citizens visit MeeSeva centres, banks, post offices, and municipal counters to apply for essential certificates or update records—only to lose a day's wages and wait in long queues because a required supporting document, affidavit, or branch form was missing. Official rules vary by sub-case (for example, regular vs. late birth registration, or general vs. passport residence certificates) and are often scattered across English-heavy portals and circulars.
+- **Public GitHub Repository:** https://github.com/parasarasiva-design/vaaradhi
+- **Live Frontend (Vercel):** Deployed on Vercel *(add your live `https://<your-app>.vercel.app` URL here)*
+- **Live Backend API Docs (Render):** Deployed on Render *(Swagger UI available at `https://<your-render-service>.onrender.com/docs`)*
+
+---
+
+## Problem Statement
+
+Citizens visiting MeeSeva centres, banks, post offices, and municipal counters often wait in long queues only to be turned away because a supporting proof, affidavit, or sub-case requirement was missing. Official document checklists vary depending on the applicant's exact scenario (such as regular vs. delayed birth registration, or general vs. passport residence certificates) and are frequently scattered across English-heavy PDFs and portals.
 
 ## Proposed Solution
 
-**Vaaradhi** ("bridge") provides a calm, accessible **digital service assistance desk** rather than a generic chatbot. Citizens select their institution, branch/location (localized demo presets or a custom location), and preferred language (**English**, **Telugu**, or **Hindi**), then speak or type their question. Vaaradhi asks short clarifying follow-up questions when needed, returns an accurate document checklist grounded in official portal references, reads the guidance aloud when a compatible voice is available, lets citizens review and open a WhatsApp checklist, and collects anonymous feedback stored in SQLite without altering verified civic requirements.
+Vaaradhi provides a calm, accessible **digital service assistance desk** rather than a conventional chatbot. Citizens select an institution category, choose a sample or custom branch/location, pick **English**, **Telugu**, or **Hindi**, and either speak or type their question. Vaaradhi matches the request to verified civic guidance, asks clarifying follow-up questions to tailor the checklist, reads guidance aloud when a compatible device voice is installed, generates a reviewable WhatsApp checklist, and records anonymous feedback in SQLite without altering verified requirements.
+
+## Target Users & Impact
+
+- **Target Users:** Indian citizens—including first-time applicants, students, senior citizens, and regional-language speakers—preparing documents for certificates and civic counter visits, as well as local digital-assistance volunteers.
+- **Intended Impact:** Helps citizens prepare the right documents before visiting a counter, reduces avoidable return trips caused by missing paperwork, and improves accessibility through Telugu, Hindi, and English support with voice-first and text-fallback options.
 
 ---
 
-## Main Features & Capabilities
+## Key Features (Implemented in Current MVP)
 
-- **Voice-First Multilingual Desk**: Supports **English (`en-IN`)**, **Telugu (`te-IN`)**, and **Hindi (`hi-IN`)** with browser-based speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`) and an always-available text input fallback.
-- **Locale-Aware Text-to-Speech (TTS)**: Reads responses aloud using matching `en-IN`, `te-IN`, or `hi-IN` voices (`Listen`, `Stop Audio`, `Repeat`), waiting asynchronously for `voiceschanged` before falling back. Strictly avoids reading Telugu or Hindi text with an English voice when no native voice is installed.
-- **Verified Andhra Pradesh MeeSeva Checklists**:
+- **4 Institution Categories & Dynamic Services:** Covers **MeeSeva Centre**, **Banks**, **Post Office**, and **Other Civic Services** with institution-specific service cards and localized sample branch/location options (labelled for demonstration purposes) plus **Other / Custom Location**.
+- **Verified Andhra Pradesh MeeSeva Checklists:** Detailed multilingual guidance and interactive follow-up tailoring for:
   - **Birth Certificate** (already registered within 1 year, Late Registration > 1 year, corrections)
   - **Income Certificate** (salaried, agriculture, daily wage/self-employed, ITR payers, Rice/Ration Card check)
-  - **Caste / Integrated Certificate** (Community, Nativity & Date of Birth; student/minor vs. adult; existing family caste proof check)
+  - **Caste / Integrated Certificate** (Community, Nativity & Date of Birth; student/minor vs. adult; family caste proof check)
   - **Residence Certificate** (General vs. Passport format; utility/house tax proof check)
-- **Interactive Follow-Up Questions**: Refines the document list based on the citizen's exact situation.
-- **Accuracy & Honesty Guardrails**: Cites official portals (`https://ap.meeseva.gov.in/`, `https://cdma.ap.gov.in/`) with a `Last Verified` date (`2026-11-29`). Unverified fees, timelines, and local counter rules are marked **"Confirm at Counter"**.
-- **Reviewable WhatsApp Checklist**: Generates a clean, editable checklist and `https://wa.me/?text=...` Click-to-Chat link. Nothing is sent automatically.
-- **Anonymous Citizen Feedback (SQLite)**: Multilingual **Share Feedback** card below the WhatsApp checklist (`Was the information helpful?`, `Was the document checklist accurate?`, `1–5` star rating, optional suggestions) saved to SQLite via `POST /api/feedback` without collecting personal details or mutating verified document checklists.
-- **Translated Institutions & Demo Locations**: Translates generic institution labels and demo branch options across English, Telugu, and Hindi, includes an **Other / Custom Location** option, and preserves selected institution, branch, and service across language switches.
-- **Accessible Light & Dark Themes**: Persisted via `localStorage`, responsive across desktop, tablet, and mobile viewports.
+- **Voice-First Input & Text Fallback:** Browser `SpeechRecognition` (`en-IN`, `te-IN`, `hi-IN`) with graceful handling for denied permissions, silent audio, and unsupported browsers, paired with a clear text input bar.
+- **Locale-Aware Text-to-Speech (TTS):** **Listen**, **Stop Audio**, and **Repeat** controls using `window.speechSynthesis` with async `voiceschanged` detection. Strictly blocks English voices from reading Telugu or Hindi text, displaying a helpful fallback notice when a native Telugu/Hindi voice is not installed on the device.
+- **Accuracy & Source Transparency:** Cites official portals (`https://ap.meeseva.gov.in/`, `https://cdma.ap.gov.in/`) with `Last Verified: 2026-11-29`. Unverified fees and processing timelines are marked **"Confirm at Counter"**.
+- **Reviewable WhatsApp Checklist:** Editable checklist preview and `https://wa.me/?text=...` Click-to-Chat link (nothing is sent automatically).
+- **Anonymous Citizen Feedback (SQLite):** Multilingual **Share Feedback** card (`Was the information helpful?`, `Was the document checklist accurate?`, `1–5` star rating, optional suggestions) stored via `POST /api/feedback` without PII or automatic rule mutation.
+- **Zero-Key Demo Mode + Optional Gemini Support:** Works completely offline/free in Demo Mode (`DEMO_MODE=true`), with optional server-side Gemini phrasing polish when `GEMINI_API_KEY` is configured.
+- **Accessible Light & Dark Themes:** Persisted via `localStorage` and responsive across desktop, tablet, and mobile screens.
 
 ---
 
 ## Technology Stack
 
-- **Frontend**: React 19, Vite 8, CSS custom properties (Light & Dark themes), Lucide React icons, Browser Web Speech API (`SpeechRecognition` & `speechSynthesis`)
-- **Backend**: Python 3.13, FastAPI, Uvicorn, Pydantic, SQLite (`sqlite3`)
-- **Containerization**: Docker & Docker Compose
+- **Frontend:** React 19, Vite 8, CSS Custom Properties (Light & Dark themes), Lucide React, Browser Web Speech API (`SpeechRecognition` & `speechSynthesis`)
+- **Backend:** Python 3.13, FastAPI, Uvicorn, Pydantic, SQLite (`sqlite3`)
+- **Containerization & Hosting:** Docker, Docker Compose, Vercel (frontend), Render (backend)
 
 ---
 
-## Project Architecture & Folder Structure
+## System Architecture
+
+```mermaid
+flowchart LR
+    Citizen["Citizen Browser\n(React + Vite · Web Speech API)"]
+    API["FastAPI Backend\n(/api/guidance · /api/feedback · /api/services)"]
+    Engine["Guidance Engine\n(Multilingual Matcher & Checklist Builder)"]
+    KB[("Verified AP MeeSeva\nDataset (Read-Only)")]
+    DB[("SQLite Feedback Store\n(citizen_feedback)")]
+    Gemini["Optional Gemini REST API\n(Grounded Summary Polish)"]
+
+    Citizen -- "HTTPS JSON (VITE_API_BASE_URL)" --> API
+    API --> Engine
+    Engine --> KB
+    Engine -. "Optional if DEMO_MODE=false\n& GEMINI_API_KEY set" .-> Gemini
+    API -- "Anonymous Feedback" --> DB
+    Citizen -- "User-Triggered Click-to-Chat" --> WA["WhatsApp (wa.me)"]
+```
+
+### Folder Structure
 
 ```text
 vaaradhi/
-├── .gitignore                        # Excludes venv, node_modules, dist, .env, *.db, logs
+├── .gitignore
 ├── README.md
-├── docker-compose.yml                # Multi-container setup for frontend & backend
+├── docker-compose.yml
+├── docs/
+│   └── screenshots/
+│       ├── vaaradhi-desktop-guidance.png
+│       └── vaaradhi-mobile-dark.png
 ├── backend/
 │   ├── Dockerfile
-│   ├── .env.example                  # Sample backend environment variables
-│   ├── requirements.txt              # Pinned Python dependencies
-│   ├── main.py                       # FastAPI app, CORS, and REST endpoints
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── main.py
 │   ├── data/
 │   │   ├── __init__.py
-│   │   └── ap_meeseva_services.py    # Verified AP MeeSeva & general civic data
+│   │   └── ap_meeseva_services.py
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── feedback_store.py         # SQLite anonymous feedback persistence
-│   │   └── guidance_engine.py        # Multilingual matcher, Demo Mode, optional Gemini, WhatsApp builder
+│   │   ├── feedback_store.py
+│   │   └── guidance_engine.py
 │   └── tests/
-│       └── test_guidance.py          # Backend unit test suite
+│       └── test_guidance.py
 └── frontend/
     ├── Dockerfile
-    ├── .env.example                  # Sample VITE_API_BASE_URL config (no secrets)
+    ├── .env.example
     ├── index.html
     ├── package.json
     └── src/
-        ├── App.jsx                   # Desk state, theme persistence, API integration
-        ├── App.css                   # Responsive light/dark civic-portal styles
-        ├── index.css                 # Theme color tokens & typography
+        ├── App.jsx
+        ├── App.css
+        ├── index.css
         ├── services/
-        │   └── api.js                # FastAPI HTTP client for guidance & feedback
+        │   └── api.js
         ├── data/
-        │   └── civicData.js          # Localized UI copy, institutions, demo branches, service cards
+        │   └── civicData.js
         └── components/
-            ├── ActiveDeskBanner.jsx      # Selected institution & single demo/custom location picker
-            ├── DynamicServicesPanel.jsx  # Institution-specific quick service cards
-            ├── FeedbackSection.jsx       # Multilingual Share Feedback form
-            ├── Footer.jsx                # Accessibility note & independent disclaimer
-            ├── GuidanceResponseCard.jsx  # Checklist, follow-ups, TTS controls, WhatsApp & feedback
-            ├── Header.jsx                # Branding, language switcher, light/dark toggle
-            ├── InstitutionSelector.jsx   # 4 institution category cards
-            ├── VaaradhiLogo.jsx          # Original bridge emblem SVG
-            └── VoiceDeskCenter.jsx       # Hero, "Speak Now" mic button, text fallback
+            ├── ActiveDeskBanner.jsx
+            ├── DynamicServicesPanel.jsx
+            ├── FeedbackSection.jsx
+            ├── Footer.jsx
+            ├── GuidanceResponseCard.jsx
+            ├── Header.jsx
+            ├── InstitutionSelector.jsx
+            ├── VaaradhiLogo.jsx
+            └── VoiceDeskCenter.jsx
 ```
 
 ---
 
-## Current Supported Institutions & Services
+## How the Application Works
 
-| Institution Category | Support Level | Covered Services |
-| :--- | :--- | :--- |
-| **MeeSeva Centre (Andhra Pradesh)** | **Full Verified Guidance & Follow-ups** | Birth Certificate, Income Certificate, Caste / Integrated Certificate, Residence Certificate |
-| **Banks** *(generic demo branches)* | **General Preparation Guidance** | General KYC / Re-KYC, passbook & counter prep (marked for branch confirmation) |
-| **Post Office** *(demo branches)* | **General Preparation Guidance** | General savings, IPPB & Aadhaar counter prep (marked for local post office confirmation) |
-| **Other Civic Services** *(demo desks)* | **General Preparation Guidance** | General ration, voter, municipal & passport prep (marked for department confirmation) |
-
-*Note: Dropdown locations are generic sample locations provided for demonstration purposes (with an **Other / Custom Location** option), without inventing real bank branch names.*
+1. **Select Service Context:** Pick an institution, choose a sample branch/location (or **Other / Custom Location**), and select **English**, **తెలుగు**, or **हिन्दी**.
+2. **Ask by Voice or Text:** Tap **Speak Now** (uses browser speech recognition in `en-IN`, `te-IN`, or `hi-IN`) or type a question / tap a quick service card.
+3. **Tailor & Review Checklist:** React calls `POST /api/guidance`. Follow-up answers refine the checklist dynamically; **Listen / Stop Audio / Repeat** reads it aloud when a matching voice is available.
+4. **Export & Share Feedback:** Review/edit the generated WhatsApp checklist and click **Open in WhatsApp**, then optionally submit anonymous feedback via **Share Feedback** (`POST /api/feedback`).
 
 ---
 
-## Demo Mode (No API Key Required)
+## Screenshots
 
-By default (`DEMO_MODE=true`), Vaaradhi runs on its curated, verified Andhra Pradesh MeeSeva dataset in `backend/data/ap_meeseva_services.py`:
-- **Zero paid API keys required.**
-- **Zero risk of hallucinated fees or fake requirements.**
-- **Optional AI Polishing**: If you copy `backend/.env.example` to `backend/.env`, set `DEMO_MODE=false`, and supply `GEMINI_API_KEY`, the backend optionally polishes plain-language explanations via the Gemini REST API while staying grounded in the verified checklist. If the key is missing or the API fails, it automatically falls back to Demo Mode.
+### Desktop Light Mode — Follow-up Questions & Tailored Document Checklist
+![Vaaradhi Desktop Guidance View](docs/screenshots/vaaradhi-desktop-guidance.png)
+
+### Mobile Dark Mode — Responsive Document Checklist
+![Vaaradhi Mobile Dark Mode View](docs/screenshots/vaaradhi-mobile-dark.png)
 
 ---
 
-## Setup Instructions (Windows)
+## Local Installation & Setup (Windows)
 
 ### Prerequisites
 - **Python 3.13+**
@@ -137,58 +172,52 @@ In a second PowerShell terminal:
 ```powershell
 cd frontend
 npm.cmd install
-Copy-Item .env.example .env   # Optional; defaults to http://127.0.0.1:8000
+Copy-Item .env.example .env   # Optional; defaults to http://127.0.0.1:8000 in Vite dev mode
 npm.cmd run dev -- --port 5173 --strictPort
 ```
-*(Using `npm.cmd` avoids Windows PowerShell `npm.ps1` execution policy blocks if script execution is restricted.)*
 
-Open `http://localhost:5173/` in your browser.
+Open `http://localhost:5173/` in your browser (Swagger API docs: `http://127.0.0.1:8000/docs`).
 
 ---
 
-## Running with Docker Compose
+## Environment Variable Configuration
 
-From the project root:
+### Backend (`backend/.env` — see `backend/.env.example`)
+| Variable | Default / Example | Description |
+| :--- | :--- | :--- |
+| `HOST` | `0.0.0.0` | Host binding when running `python main.py` |
+| `PORT` | `8000` | Server port (injected automatically by Render) |
+| `ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed CORS origins (add your Vercel URL) |
+| `FRONTEND_URL` | `https://your-app.vercel.app` | Optional single frontend origin merged into CORS |
+| `ALLOWED_ORIGIN_REGEX` | `https://.*\.vercel\.app` | Optional regex for Vercel preview deployments |
+| `FEEDBACK_DB_PATH` | *(empty -> `backend/data/vaaradhi_feedback.db`)* | SQLite file path for anonymous feedback |
+| `DEMO_MODE` | `true` | Uses curated verified AP MeeSeva data with no API key |
+| `GEMINI_API_KEY` | *(empty)* | Optional server-side Gemini key (used only if `DEMO_MODE=false`) |
+
+### Frontend (`frontend/.env` — see `frontend/.env.example`)
+| Variable | Default / Example | Description |
+| :--- | :--- | :--- |
+| `VITE_API_BASE_URL` | `https://your-render-service.onrender.com` | Backend base URL used in production builds (local dev defaults to `http://127.0.0.1:8000`) |
+
+---
+
+## Docker Instructions
+
+From the project root (`vaaradhi/`):
 
 ```powershell
 docker compose up --build
 ```
 
 - Frontend: `http://localhost:5173`
-- Backend API: `http://127.0.0.1:8000`
-
-*(Note: `docker-compose.yml` is provided for containerized setups; check that Docker Desktop is installed and running before executing.)*
+- Backend API: `http://127.0.0.1:8000` (`http://127.0.0.1:8000/docs`)
 
 ---
 
 ## Production Deployment (Render + Vercel)
 
-### 1. Deploy Backend on Render (FastAPI)
-
-1. Create a new **Web Service** on Render connected to `https://github.com/parasarasiva-design/vaaradhi`.
-2. Set **Root Directory** to `backend`.
-3. Choose **Python 3** (or **Docker** using `backend/Dockerfile`):
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-4. Configure Render **Environment Variables**:
-   - `DEMO_MODE=true` *(works without any paid API key)*
-   - `PYTHON_VERSION=3.13.7` *(recommended when using native Python runtime)*
-   - `ALLOWED_ORIGINS=https://your-app.vercel.app` *(update once Vercel URL is created; comma-separated for multiple domains)*
-   - `ALLOWED_ORIGIN_REGEX=https://.*\.vercel\.app` *(optional, allows Vercel preview URLs)*
-   - `GEMINI_API_KEY=` *(optional; only needed if setting `DEMO_MODE=false`)*
-5. Verify deployment by opening `https://<your-render-service>.onrender.com/health`.
-
-### 2. Deploy Frontend on Vercel (React + Vite)
-
-1. Import `https://github.com/parasarasiva-design/vaaradhi` into Vercel.
-2. Set **Root Directory** to `frontend`.
-3. Confirm build settings (auto-detected for Vite):
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Add Vercel **Environment Variable**:
-   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` *(no trailing slash)*
-5. Deploy, then copy your live Vercel URL (e.g., `https://vaaradhi.vercel.app`) into Render's `ALLOWED_ORIGINS` (or `FRONTEND_URL`) environment variable and redeploy/restart Render if needed.
+1. **Render (Backend):** Root Directory `backend`, Build Command `pip install -r requirements.txt`, Start Command `uvicorn main:app --host 0.0.0.0 --port $PORT`. Set `DEMO_MODE=true`, `PYTHON_VERSION=3.13.7`, and `ALLOWED_ORIGINS=https://<your-app>.vercel.app`.
+2. **Vercel (Frontend):** Root Directory `frontend`, Framework `Vite`, Build Command `npm run build`, Output Directory `dist`. Set `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`.
 
 ---
 
@@ -196,12 +225,12 @@ docker compose up --build
 
 | Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
-| `GET` | `/` | Returns welcome message, running status, and active `demo_mode` boolean. |
-| `GET` | `/health` | Health check returning `status`, `demo_mode`, `verified_ap_meeseva_services` count, and `last_verified` date. |
-| `GET` | `/api/services?institution=meeseva&language=en` | Lists supported services for an institution in `en`, `te`, or `hi`. |
-| `POST` | `/api/guidance` | Accepts `{ query, institution, branch, language, service_id, follow_up_answers }` and returns structured documents, follow-up questions, steps, source URLs, confirmation notes, and a WhatsApp Click-to-Chat link (`422` on blank query). |
-| `POST` | `/api/whatsapp-preview` | Accepts `{ message }` and returns the URL-encoded `https://wa.me/?text=...` Click-to-Chat link. |
-| `POST` | `/api/feedback` | Validates and stores anonymous citizen feedback (`institution_id`, `service_id`, `language`, `was_helpful`, `checklist_accurate`, `rating` 1–5, optional `suggestions`) in SQLite. |
+| `GET` | `/` | Welcome message, status, and `demo_mode` flag |
+| `GET` | `/health` | Health check with verified service count (`4`) and `last_verified` date |
+| `GET` | `/api/services` | Lists institution services (`institution`, `language` query params) |
+| `POST` | `/api/guidance` | Returns structured checklist, follow-up questions, steps, official URLs, and WhatsApp link |
+| `POST` | `/api/whatsapp-preview` | Encodes a checklist message into a `https://wa.me/?text=...` link |
+| `POST` | `/api/feedback` | Validates and stores anonymous citizen feedback in SQLite |
 
 ---
 
@@ -209,36 +238,23 @@ docker compose up --build
 
 From the project root (`vaaradhi/`):
 
-1. **Backend Unit Tests:**
-   ```powershell
-   .\backend\venv\Scripts\python.exe -m unittest discover -s backend/tests -v
-   ```
-2. **Frontend Linting (`oxlint`):**
-   ```powershell
-   npm.cmd --prefix frontend run lint
-   ```
-3. **Frontend Production Build:**
-   ```powershell
-   npm.cmd --prefix frontend run build
-   ```
-
----
-
-## Privacy & Data-Handling Approach
-
-- **Anonymous Feedback Only**: `POST /api/feedback` stores only `institution_id`, `service_id`, `language`, helpfulness/accuracy selections, star rating (`1–5`), optional suggestions, and a UTC timestamp in local SQLite (`backend/data/vaaradhi_feedback.db`, ignored by Git). No names, phone numbers, Aadhaar numbers, emails, or IP addresses are collected.
-- **Verified Rules Never Auto-Change**: Feedback is used solely for human review; verified AP MeeSeva requirements are never automatically altered from user submissions.
-- **Local Theme Preference Only**: Only the user's light/dark theme choice (`vaaradhi_theme`) is stored in browser `localStorage`.
-- **No Automatic Messaging**: WhatsApp checklists are previewed locally in an editable box and only open `https://wa.me/?text=...` when the citizen explicitly clicks **Open in WhatsApp**.
-- **No Exposed Secrets**: Frontend code contains zero API keys; optional backend credentials live exclusively in server-side `.env` (excluded by `.gitignore`).
+```powershell
+.\backend\venv\Scripts\python.exe -m unittest discover -s backend/tests -v
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run build
+```
 
 ---
 
 ## Current Limitations & Future Scope
 
-- **Browser/OS Voice Availability**: Browser `SpeechRecognition` (`en-IN`, `te-IN`, `hi-IN`) works primarily in Chromium-based browsers, and `speechSynthesis` requires an installed Telugu (`te-IN`) or Hindi (`hi-IN`) voice on the device/browser (such as Microsoft Edge's online Natural voices or a Windows Speech voice pack). When a native Telugu or Hindi voice is absent, spoken playback is skipped with an explanatory notice instead of using an English voice.
-- **Service Coverage**: Detailed conditional checklists currently cover the 4 core Andhra Pradesh MeeSeva services; Banks, Post Office, and Other Civic Services currently offer general counter preparation guidance.
-- **Future Scope**:
-  - Expand verified checklists to additional AP MeeSeva, banking, and postal workflows.
-  - Add server-side Indic neural TTS so natural Telugu and Hindi audio plays reliably on every device without OS voice-pack installation.
-  - Add an admin review dashboard and optional cloud database (e.g., Firebase Firestore) for deployed multi-region usage.
+### Current Limitations
+- **Speech & TTS Device Dependency:** Browser `SpeechRecognition` (`en-IN`, `te-IN`, `hi-IN`) works primarily in Chromium-based browsers, and `speechSynthesis` requires an installed Telugu (`te-IN`) or Hindi (`hi-IN`) voice on the user's device/browser (such as Microsoft Edge's online Natural voices or Windows Speech voice packs). Without a matching voice installed, Vaaradhi displays a fallback notice instead of using an English voice.
+- **Curated Service Depth:** Detailed conditional checklists currently cover the 4 core Andhra Pradesh MeeSeva services; **Banks**, **Post Office**, and **Other Civic Services** provide general counter preparation guidance marked for local confirmation.
+- **Ephemeral SQLite on Free Hosting:** On Render's free tier, the local SQLite feedback database persists while the container is running and resets on redeploy/spin-down unless attached to persistent storage.
+- **Docker Local Execution:** Dockerfiles and `docker-compose.yml` are included, though container execution was not run on this local Windows machine (Docker CLI not installed).
+
+### Proposed Future Improvements (Not Yet Implemented)
+- Server-side Indic neural Text-to-Speech so natural Telugu and Hindi voice output works consistently across all devices and browsers.
+- Expanded verified checklists for additional state services, banking workflows, and postal schemes.
+- Persistent cloud database storage (e.g., PostgreSQL or Firestore) and a review dashboard for aggregated citizen feedback.
